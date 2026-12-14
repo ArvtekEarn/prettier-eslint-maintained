@@ -1,5 +1,6 @@
 name: Publish to Open VSX
 # Publishes the .vsix of the latest release to Open VSX (namespace arvtekearn, verified).
+# Note: a push to main that changes this file triggers a run at once; the hourly schedule is not reliable on GitHub.
 # Never while the repository is private. Runs by hand, on a change to this file, and hourly: it skips quietly while the OVSX_PAT secret or a release is
 # missing, or when that version is already on Open VSX. So it publishes by itself as soon as OVSX_PAT is added.
 on:
