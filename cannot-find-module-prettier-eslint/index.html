@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>&quot;Cannot find module &#x27;prettier-eslint&#x27;&quot; in VS Code: fix without installing it</title>
+<meta name="description" content="Prettier ESLint shows &quot;Could not warm up worker&quot; and &quot;Cannot find module &#x27;prettier-eslint&#x27;&quot; (issue #273). Install it in the project, or use the maintained fork, which bundles prettier-eslint and needs nothing extra.">
+<link rel="canonical" href="https://arvtekearn.github.io/prettier-eslint-maintained/cannot-find-module-prettier-eslint/">
+<meta property="og:type" content="article"><meta property="og:title" content="&quot;Cannot find module &#x27;prettier-eslint&#x27;&quot; in VS Code: fix without installing it">
+<meta property="og:description" content="Prettier ESLint shows &quot;Could not warm up worker&quot; and &quot;Cannot find module &#x27;prettier-eslint&#x27;&quot; (issue #273). Install it in the project, or use the maintained fork, which bundles prettier-eslint and needs nothing extra."><meta property="og:url" content="https://arvtekearn.github.io/prettier-eslint-maintained/cannot-find-module-prettier-eslint/">
+<style>
+:root{--fg:#1d2330;--mut:#5b6475;--acc:#1e5aa8;--bg:#fff;--code:#f4f5f8;--bd:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e8ee;--mut:#9aa3b5;--acc:#6ea8ff;--bg:#12151c;--code:#1c212b;--bd:#2a303c}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding-top:18px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+header a.brand{font-weight:700;color:var(--fg);text-decoration:none}
+nav{font-size:14px;margin-top:6px}nav a{margin-right:12px;white-space:nowrap;display:inline-block}
+a{color:var(--acc)}h1{font-size:1.9em;line-height:1.25;margin:.8em 0 .4em}h2{margin-top:1.6em}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}code{background:var(--code);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.lead{font-size:1.1em;color:var(--mut)}.help{border-left:4px solid var(--acc);padding:6px 12px;background:var(--code);border-radius:4px}
+.cta a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none}
+blockquote{margin:0;padding:4px 14px;border-left:4px solid var(--bd);color:var(--mut)}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--bd);margin-top:40px;padding-top:12px;padding-bottom:30px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "\"Cannot find module 'prettier-eslint'\" in VS Code: fix without installing it", "description": "Prettier ESLint shows \"Could not warm up worker\" and \"Cannot find module 'prettier-eslint'\" (issue #273). Install it in the project, or use the maintained fork, which bundles prettier-eslint and needs nothing extra.", "url": "https://arvtekearn.github.io/prettier-eslint-maintained/cannot-find-module-prettier-eslint/", "dateModified": "2026-12-14"}</script>
+</head><body>
+<header><a class="brand" href="https://arvtekearn.github.io/prettier-eslint-maintained/">Prettier ESLint (Maintained)</a><nav><a href="https://arvtekearn.github.io/prettier-eslint-maintained/">Home</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/eslint-9-not-working/">ESLint 9</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/cannot-find-module-prettier-eslint/">Cannot find module</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/high-cpu/">High CPU</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/flat-config-vscode/">Flat config setup</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/cursor-vscodium-open-vsx/">Cursor / VSCodium</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/migrate-from-rvest/">Migrate</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/faq/">FAQ</a></nav></header>
+<main>
+
+<h1>&ldquo;Cannot find module 'prettier-eslint'&rdquo;</h1>
+<p class="lead">The original extension (6.0.0) doesn't include prettier-eslint: its README asks you to install
+<code>prettier@^3.1.0</code>, <code>eslint@^8.52.0</code> and <code>prettier-eslint@^16.1.2</code> in your project or
+globally. Without it you get</p>
+<pre><code>Error: Could not warm up worker. Formatting a file for the first time may take longer than usual.
+Message: Cannot find module 'prettier-eslint'</code></pre>
+<p>(<a href="https://github.com/idahogurl/vs-code-prettier-eslint/issues/273">#273</a>, closed by the stale bot with no answer).</p>
+<h2>Fix 1: install it in the project (original extension)</h2>
+<pre><code>npm install --save-dev prettier-eslint eslint prettier</code></pre>
+<p>Then reload the window. With ESLint 9 or 10 you need prettier-eslint 17 or later, and even then the original may
+not apply ESLint's fixes: see <a href="https://arvtekearn.github.io/prettier-eslint-maintained/eslint-9-not-working/">ESLint 9 not working</a>.</p>
+<h2>Fix 2: the maintained version, nothing to install</h2>
+<p>Prettier ESLint (Maintained) ships prettier-eslint inside the extension: 17.x for ESLint 9/10 and 16.x for
+ESLint 8. It uses your project's own <code>eslint</code> and <code>prettier</code> when they are installed, and the
+bundled Prettier when there is none.</p>
+<table>
+<tr><th>Setting <code>vs-code-prettier-eslint.useBundled</code></th><th>Which prettier-eslint</th></tr>
+<tr><td><code>auto</code> (default)</td><td>your project's, if it can drive your ESLint; else the bundled one</td></tr>
+<tr><td><code>always</code></td><td>always the bundled one</td></tr>
+<tr><td><code>never</code></td><td>only your project's, like the original (a clear message if it is missing)</td></tr>
+</table>
+<p>A global install? Set <code>vs-code-prettier-eslint.prettierEslintPath</code> to its folder, e.g.
+<code>/usr/lib/node_modules/prettier-eslint</code> (what community pull requests <a href="https://github.com/idahogurl/vs-code-prettier-eslint/issues/269">#269</a>, <a href="https://github.com/idahogurl/vs-code-prettier-eslint/issues/291">#291</a> asked for,
+never merged).</p>
+
+<h2>Install</h2>
+<ul>
+<li><strong>VS Code</strong>: the Marketplace listing (<code>arvtekearn.prettier-eslint-maintained</code>) is <em>coming soon</em>. Until then, download the <code>.vsix</code> from <a href="https://open-vsx.org/extension/arvtekearn/prettier-eslint-maintained">Open VSX</a> or the <a href="https://github.com/ArvtekEarn/prettier-eslint-maintained/releases/latest">GitHub release</a>, then Extensions view &rarr; <code>&hellip;</code> menu &rarr; <em>Install from VSIX&hellip;</em>, or <code>code --install-extension prettier-eslint-maintained.vsix</code>.</li>
+<li><strong>Cursor, VSCodium, Windsurf, Gitpod, Eclipse Theia</strong>: <a href="https://open-vsx.org/extension/arvtekearn/prettier-eslint-maintained">Open VSX</a>
+(search &ldquo;Prettier ESLint (Maintained)&rdquo; in the Extensions view), or <code>codium --install-extension arvtekearn.prettier-eslint-maintained</code>.</li>
+</ul>
+<p>Then disable the original <strong>Prettier ESLint</strong> (<code>rvest.vs-code-prettier-eslint</code>): with both installed, VS Code asks which formatter to use, or keeps using the old one.
+The fork offers to show it to you once. Your <code>vs-code-prettier-eslint.*</code> settings carry over: <a href="https://arvtekearn.github.io/prettier-eslint-maintained/migrate-from-rvest/">moving from the original</a>.</p>
+
+
+<p class="help"><strong>Something not working?</strong> Open an issue on <a href="https://github.com/ArvtekEarn/prettier-eslint-maintained/issues/new">GitHub</a> with a code sample and your settings: it gets read and answered.</p>
+</main>
+<footer>MIT. Fork of Prettier ESLint &copy; Ryan Vest, Rebecca Vest and contributors. Not affiliated with Microsoft or the original authors. Updated 2026-12-14.
+<a href="https://github.com/ArvtekEarn/prettier-eslint-maintained">Source</a> &middot; Marketplace: coming soon &middot; <a href="https://open-vsx.org/extension/arvtekearn/prettier-eslint-maintained">Open VSX</a>
+&middot; Other maintained forks: <a href="https://arvtekearn.github.io/doxygen-comments-maintained/">Doxygen Comment Generator (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/autodocstring-maintained/">autoDocstring (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/import-cost-maintained/">Import Cost (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/bash-debug-maintained/">Bash Debug (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/codemetrics-maintained/">CodeMetrics (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/auto-rename-tag-maintained/">Auto Rename Tag (Maintained)</a></footer>
+</body></html>

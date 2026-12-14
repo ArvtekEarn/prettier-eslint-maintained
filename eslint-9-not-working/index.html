@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prettier ESLint not working with ESLint 9 in VS Code (fixes not applied): why and a fix</title>
+<meta name="description" content="Format Document runs Prettier but ESLint fixes are not applied, or nothing happens, with ESLint 9 and the Prettier ESLint extension (issue #270). Why flat config breaks it, and a maintained fork that works with ESLint 9 and 10.">
+<link rel="canonical" href="https://arvtekearn.github.io/prettier-eslint-maintained/eslint-9-not-working/">
+<meta property="og:type" content="article"><meta property="og:title" content="Prettier ESLint not working with ESLint 9 in VS Code (fixes not applied): why and a fix">
+<meta property="og:description" content="Format Document runs Prettier but ESLint fixes are not applied, or nothing happens, with ESLint 9 and the Prettier ESLint extension (issue #270). Why flat config breaks it, and a maintained fork that works with ESLint 9 and 10."><meta property="og:url" content="https://arvtekearn.github.io/prettier-eslint-maintained/eslint-9-not-working/">
+<style>
+:root{--fg:#1d2330;--mut:#5b6475;--acc:#1e5aa8;--bg:#fff;--code:#f4f5f8;--bd:#e3e6ec}
+@media (prefers-color-scheme:dark){:root{--fg:#e6e8ee;--mut:#9aa3b5;--acc:#6ea8ff;--bg:#12151c;--code:#1c212b;--bd:#2a303c}}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--fg);background:var(--bg)}
+header,main,footer{max-width:820px;margin:0 auto;padding:0 20px}
+header{padding-top:18px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+header a.brand{font-weight:700;color:var(--fg);text-decoration:none}
+nav{font-size:14px;margin-top:6px}nav a{margin-right:12px;white-space:nowrap;display:inline-block}
+a{color:var(--acc)}h1{font-size:1.9em;line-height:1.25;margin:.8em 0 .4em}h2{margin-top:1.6em}
+pre,code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:14px}
+pre{background:var(--code);padding:12px 14px;border-radius:8px;overflow-x:auto}code{background:var(--code);padding:1px 4px;border-radius:4px}
+pre code{background:none;padding:0}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{border:1px solid var(--bd);padding:6px 8px;text-align:left;vertical-align:top}
+.lead{font-size:1.1em;color:var(--mut)}.help{border-left:4px solid var(--acc);padding:6px 12px;background:var(--code);border-radius:4px}
+.cta a{display:inline-block;margin:4px 8px 4px 0;padding:8px 14px;border-radius:8px;background:var(--acc);color:#fff;text-decoration:none}
+blockquote{margin:0;padding:4px 14px;border-left:4px solid var(--bd);color:var(--mut)}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--bd);margin-top:40px;padding-top:12px;padding-bottom:30px}
+</style><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Prettier ESLint not working with ESLint 9 in VS Code (fixes not applied): why and a fix", "description": "Format Document runs Prettier but ESLint fixes are not applied, or nothing happens, with ESLint 9 and the Prettier ESLint extension (issue #270). Why flat config breaks it, and a maintained fork that works with ESLint 9 and 10.", "url": "https://arvtekearn.github.io/prettier-eslint-maintained/eslint-9-not-working/", "dateModified": "2026-12-14"}</script>
+</head><body>
+<header><a class="brand" href="https://arvtekearn.github.io/prettier-eslint-maintained/">Prettier ESLint (Maintained)</a><nav><a href="https://arvtekearn.github.io/prettier-eslint-maintained/">Home</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/eslint-9-not-working/">ESLint 9</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/cannot-find-module-prettier-eslint/">Cannot find module</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/high-cpu/">High CPU</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/flat-config-vscode/">Flat config setup</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/cursor-vscodium-open-vsx/">Cursor / VSCodium</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/migrate-from-rvest/">Migrate</a><a href="https://arvtekearn.github.io/prettier-eslint-maintained/faq/">FAQ</a></nav></header>
+<main>
+
+<h1>Prettier ESLint does nothing with ESLint 9</h1>
+<p class="lead">&ldquo;Prettier ESLint extension does not apply ESLint auto-fixes when formatting files&rdquo;
+(<a href="https://github.com/idahogurl/vs-code-prettier-eslint/issues/270">#270</a>), &ldquo;Extension does not load and no errors shown&rdquo; (<a href="https://github.com/idahogurl/vs-code-prettier-eslint/issues/254">#254</a>): since ESLint 9 made flat config
+(<code>eslint.config.js</code>) the default, the original extension formats with Prettier at best, and often changes
+nothing at all. Those issues were closed by a stale bot with no reply.</p>
+<h2>What we saw</h2>
+<p>We installed the original 6.0.0 in VS Code 1.150 on a small project with ESLint 9.39 and an
+<code>eslint.config.mjs</code>, ran Format Document and saved: the file stayed <strong>unchanged, with no
+notification</strong>, whether or not <code>prettier-eslint</code> 16 was installed in the project. The same steps on
+an ESLint 8.57 project with <code>.eslintrc</code> worked. ESLint 8 reached end of life on 5 October 2024. The original's README still lists <code>eslint@^8.52.0</code> and
+<code>prettier-eslint@^16.1.2</code> as its requirements.</p>
+<h2>Why</h2>
+<ul>
+<li>ESLint 9 looks for <code>eslint.config.*</code> from its <em>working directory</em>, not from the file being
+linted. Run from anywhere else (an editor's own folder, for instance), it doesn't find your config.</li>
+<li>prettier-eslint 16 and older can't drive ESLint 9 or 10 (&ldquo;Invalid Options&rdquo;); version 17 can.</li>
+<li>With flat config and no <code>files</code> pattern for them, ESLint skips <code>.ts</code>, <code>.tsx</code>,
+<code>.vue</code> files, so <code>--fix</code> silently does nothing on them.</li>
+</ul>
+<h2>What the maintained version does</h2>
+<ul>
+<li>Finds the nearest <code>eslint.config.*</code> (or <code>.eslintrc*</code>) walking up from the file and runs
+ESLint from that folder. Monorepos and nested projects work.</li>
+<li>Uses prettier-eslint 17 for ESLint 9/10, bundled. If your project pins prettier-eslint 16 with ESLint 9, the
+bundled 17 is used instead (setting <code>useBundled</code>: <code>auto</code>).</li>
+<li>Applies the fixes to <code>.ts/.tsx/.mts/.cts</code>, Vue and Svelte files, using your project's parser
+(typescript-eslint, vue-eslint-parser, svelte-eslint-parser) when it is installed.</li>
+<li>Respects <code>ignores</code> in <code>eslint.config.*</code> and <code>.prettierignore</code>.</li>
+</ul>
+<p>Tested: ESLint 9.39 flat config, ESLint 10 with typescript-eslint, ESLint 9 with a pinned prettier-eslint 16, and
+ESLint 8.57 projects, formatted for real by the test suite; plus an end-to-end test in VS Code 1.150 that runs Format
+Document and checks the saved file.</p>
+<h2>ESLint 9 but still an <code>.eslintrc</code>?</h2>
+<p>ESLint 9 and 10 only read flat config. The extension tells you so instead of failing silently. Migrate with
+<code>npx @eslint/migrate-config .eslintrc.json</code>, or install <code>eslint@8</code> in the project. Details:
+<a href="https://arvtekearn.github.io/prettier-eslint-maintained/flat-config-vscode/">flat config setup</a>.</p>
+<h2>Check what runs</h2>
+<p>Command Palette &rarr; <strong>Prettier ESLint: Show which prettier-eslint, ESLint and Prettier format this
+file</strong>. The Output panel shows the versions, the config file it found and the folder ESLint runs from.</p>
+
+<h2>Install</h2>
+<ul>
+<li><strong>VS Code</strong>: the Marketplace listing (<code>arvtekearn.prettier-eslint-maintained</code>) is <em>coming soon</em>. Until then, download the <code>.vsix</code> from <a href="https://open-vsx.org/extension/arvtekearn/prettier-eslint-maintained">Open VSX</a> or the <a href="https://github.com/ArvtekEarn/prettier-eslint-maintained/releases/latest">GitHub release</a>, then Extensions view &rarr; <code>&hellip;</code> menu &rarr; <em>Install from VSIX&hellip;</em>, or <code>code --install-extension prettier-eslint-maintained.vsix</code>.</li>
+<li><strong>Cursor, VSCodium, Windsurf, Gitpod, Eclipse Theia</strong>: <a href="https://open-vsx.org/extension/arvtekearn/prettier-eslint-maintained">Open VSX</a>
+(search &ldquo;Prettier ESLint (Maintained)&rdquo; in the Extensions view), or <code>codium --install-extension arvtekearn.prettier-eslint-maintained</code>.</li>
+</ul>
+<p>Then disable the original <strong>Prettier ESLint</strong> (<code>rvest.vs-code-prettier-eslint</code>): with both installed, VS Code asks which formatter to use, or keeps using the old one.
+The fork offers to show it to you once. Your <code>vs-code-prettier-eslint.*</code> settings carry over: <a href="https://arvtekearn.github.io/prettier-eslint-maintained/migrate-from-rvest/">moving from the original</a>.</p>
+
+
+<p class="help"><strong>Something not working?</strong> Open an issue on <a href="https://github.com/ArvtekEarn/prettier-eslint-maintained/issues/new">GitHub</a> with a code sample and your settings: it gets read and answered.</p>
+</main>
+<footer>MIT. Fork of Prettier ESLint &copy; Ryan Vest, Rebecca Vest and contributors. Not affiliated with Microsoft or the original authors. Updated 2026-12-14.
+<a href="https://github.com/ArvtekEarn/prettier-eslint-maintained">Source</a> &middot; Marketplace: coming soon &middot; <a href="https://open-vsx.org/extension/arvtekearn/prettier-eslint-maintained">Open VSX</a>
+&middot; Other maintained forks: <a href="https://arvtekearn.github.io/doxygen-comments-maintained/">Doxygen Comment Generator (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/autodocstring-maintained/">autoDocstring (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/import-cost-maintained/">Import Cost (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/bash-debug-maintained/">Bash Debug (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/codemetrics-maintained/">CodeMetrics (Maintained)</a> &middot; <a href="https://arvtekearn.github.io/auto-rename-tag-maintained/">Auto Rename Tag (Maintained)</a></footer>
+</body></html>
