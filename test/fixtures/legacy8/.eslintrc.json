@@ -1,0 +1,1 @@
+{ "root": true, "parserOptions": { "ecmaVersion": 2022 }, "rules": { "quotes": ["error", "single"], "semi": ["error", "never"], "no-var": "error", "prefer-const": "error" } }

@@ -1,0 +1,50 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      OVSX_PAT: ${{ secrets.OVSX_PAT }}
+      VSCE_PAT: ${{ secrets.VSCE_PAT }}
+      # nothing is published while the repository is private
+      IS_PUBLIC: ${{ github.event.repository.private == false }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # unit tests + real formatting of ESLint 8 / 9 / 10 + Prettier 3 fixture projects
+      - run: npm run test:all
+      - run: npx vsce package --no-yarn -o prettier-eslint-maintained.vsix
+      # real VS Code (web server build, latest stable) + Chromium: Format Document on a flat-config project
+      - name: VS Code e2e
+        run: |
+          curl -sL -o server.tgz https://update.code.visualstudio.com/latest/server-linux-x64-web/stable
+          mkdir -p /tmp/vsserver && tar xzf server.tgz -C /tmp/vsserver
+          pip install playwright && python -m playwright install --with-deps chromium
+          python e2e/web.py --vsix prettier-eslint-maintained.vsix --formatter arvtekearn.prettier-eslint-maintained \
+            --fixture "${TMPDIR:-/tmp}/pe-fixtures/flat9" --server /tmp/vsserver/vscode-server-linux-x64-web --port 8131
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vsix
+          path: prettier-eslint-maintained.vsix
+      - name: GitHub release
+        if: startsWith(github.ref, 'refs/tags/v') && env.IS_PUBLIC == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" prettier-eslint-maintained.vsix --title "$GITHUB_REF_NAME" --notes "See CHANGELOG.md"
+      - name: Publish to Open VSX
+        if: startsWith(github.ref, 'refs/tags/v') && env.OVSX_PAT != '' && env.IS_PUBLIC == 'true'
+        run: npx --yes ovsx publish prettier-eslint-maintained.vsix -p "$OVSX_PAT"
+      - name: Publish to VS Code Marketplace
+        if: startsWith(github.ref, 'refs/tags/v') && env.VSCE_PAT != '' && env.IS_PUBLIC == 'true'
+        run: npx vsce publish --packagePath prettier-eslint-maintained.vsix -p "$VSCE_PAT"

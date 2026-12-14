@@ -1,0 +1,55 @@
+{
+  "publisher": "arvtekearn",
+  "name": "prettier-eslint-maintained",
+  "displayName": "Prettier ESLint (Maintained)",
+  "description": "Format JavaScript and TypeScript with Prettier, then ESLint --fix. ESLint 9/10 flat config, ESLint 8, Prettier 3. Works without installing prettier-eslint. Maintained fork of rvest.vs-code-prettier-eslint.",
+  "version": "1.0.0",
+  "license": "MIT",
+  "author": "ArvtekEarn",
+  "icon": "images/icon.png",
+  "keywords": ["eslint", "prettier", "prettier-eslint", "formatter", "flat config", "eslint 9", "multi-root ready"],
+  "repository": { "type": "git", "url": "https://github.com/ArvtekEarn/prettier-eslint-maintained" },
+  "bugs": { "url": "https://github.com/ArvtekEarn/prettier-eslint-maintained/issues" },
+  "sponsor": { "url": "https://github.com/sponsors/ArvtekEarn" },
+  "engines": { "vscode": "^1.101.0" },
+  "categories": ["Formatters", "Linters"],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onLanguage:css", "onLanguage:graphql", "onLanguage:html", "onLanguage:javascript", "onLanguage:javascriptreact",
+    "onLanguage:json", "onLanguage:jsonc", "onLanguage:less", "onLanguage:markdown", "onLanguage:mdx", "onLanguage:scss",
+    "onLanguage:svelte", "onLanguage:typescript", "onLanguage:typescriptreact", "onLanguage:vue", "onLanguage:yaml"
+  ],
+  "capabilities": { "untrustedWorkspaces": { "supported": false, "description": "Formatting loads prettier, eslint and your ESLint config from the workspace." } },
+  "contributes": {
+    "commands": [
+      { "command": "prettierEslintMaintained.useAsDefault", "title": "Prettier ESLint: Use (Maintained) as the default formatter" },
+      { "command": "prettierEslintMaintained.showInfo", "title": "Prettier ESLint: Show which prettier-eslint, ESLint and Prettier format this file" }
+    ],
+    "configuration": {
+      "title": "Prettier ESLint (Maintained)",
+      "properties": {
+        "vs-code-prettier-eslint.prettierLast": { "type": "boolean", "default": false, "description": "Run Prettier last (ESLint --fix first). Same setting as the original extension." },
+        "vs-code-prettier-eslint.prettierEslintPath": { "type": "string", "default": "", "scope": "machine-overridable", "description": "Path to a prettier-eslint package to use instead of the project's or the bundled one (e.g. a global install: /usr/lib/node_modules/prettier-eslint)." },
+        "vs-code-prettier-eslint.useBundled": { "type": "string", "enum": ["auto", "always", "never"], "default": "auto", "description": "auto: use the project's prettier-eslint if installed, else the bundled one (16.x for ESLint 8, 17.x for ESLint 9/10). always: always the bundled one. never: only the project's (like the original)." },
+        "vs-code-prettier-eslint.timeout": { "type": "number", "default": 15000, "minimum": 1000, "description": "Give up on a format after this many milliseconds (the formatting worker is restarted). The editor never freezes while it waits." },
+        "vs-code-prettier-eslint.logLevel": { "type": "string", "enum": ["error", "warn", "info", "debug", "trace"], "default": "warn", "description": "prettier-eslint log level in the Output panel." }
+      }
+    }
+  },
+  "scripts": {
+    "fixtures": "node scripts/fixtures.mjs",
+    "test": "node --test test/unit/",
+    "test:all": "npm run fixtures && node --test test/unit/ test/integration/",
+    "lint": "node --check src/extension.js && node --check src/client.js && node --check src/ignore.js && node --check src/migrate.js && node --check src/worker.mjs && node --check src/engine.mjs",
+    "package": "vsce package --no-yarn"
+  },
+  "dependencies": {
+    "ignore": "^7.0.5",
+    "prettier-eslint": "17.1.3",
+    "prettier-eslint-16": "npm:prettier-eslint@16.4.2"
+  },
+  "devDependencies": {
+    "@vscode/test-electron": "^2.5.2",
+    "@vscode/vsce": "^3.6.0"
+  }
+}

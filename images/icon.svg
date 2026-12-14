@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256"><rect width="256" height="256" rx="36" fill="#1E3A5A"/>
+<g font-family="DejaVu Sans Mono, monospace" font-size="34">
+<text x="28" y="70" fill="#F5C542" font-size="52">{ }</text>
+<text x="28" y="124" fill="#E6EDF3">fmt</text>
+<text x="104" y="124" fill="#8CC4FF">+</text>
+<text x="132" y="124" fill="#E6EDF3">fix</text>
+<rect x="28" y="160" width="120" height="10" rx="5" fill="#8CC4FF"/>
+<rect x="28" y="184" width="176" height="10" rx="5" fill="#4FB37A"/>
+<rect x="28" y="208" width="92" height="10" rx="5" fill="#8CC4FF"/></g></svg>

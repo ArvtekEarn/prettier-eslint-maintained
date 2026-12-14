@@ -1,0 +1,11 @@
+.github/**
+test/**
+e2e/**
+scripts/**
+images/*.svg
+images/vscode-web-e2e*.png
+**/*.map
+**/*.ts
+!node_modules/**/*.d.ts
+.gitignore
+package-lock.json
