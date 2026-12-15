@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (2026-12-15)
+
+- The Sponsor link (VS Code Extensions view, Marketplace, Open VSX) and the README point to a pay-what-you-want support page: https://arvtek.gumroad.com/l/support. It replaces the GitHub Sponsors link, which led nowhere. No code change.
+
 ## 1.0.0 (December 2026)
 First release of the maintained fork of `rvest.vs-code-prettier-eslint` (last release 6.0.0, February 2024).
 - ESLint 9 and 10 flat config (`eslint.config.js/mjs/cjs/ts`): ESLint now runs from the config's folder, so its fixes are
