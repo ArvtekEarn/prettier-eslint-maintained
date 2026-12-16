@@ -3,7 +3,7 @@
   "name": "prettier-eslint-maintained",
   "displayName": "Prettier ESLint (Maintained)",
   "description": "Format JavaScript and TypeScript with Prettier, then ESLint --fix. ESLint 9/10 flat config, ESLint 8, Prettier 3. Works without installing prettier-eslint. Maintained fork of rvest.vs-code-prettier-eslint.",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "license": "MIT",
   "author": "ArvtekEarn",
   "icon": "images/icon.png",
