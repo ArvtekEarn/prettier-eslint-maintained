@@ -48,6 +48,5 @@ Workspace trust is required (formatting loads code from the workspace: your ESLi
 
 ## Issues
 [github.com/ArvtekEarn/prettier-eslint-maintained/issues](https://github.com/ArvtekEarn/prettier-eslint-maintained/issues).
-If this saves you time, [sponsoring](https://github.com/sponsors/ArvtekEarn) keeps it maintained.
 
 MIT. Original extension © Ryan Vest, Rebecca Vest and contributors.

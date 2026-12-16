@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.1 (16 December 2026)
+
+- Removed the Sponsor link (it pointed to a GitHub Sponsors page that does not exist).
+
 ## 1.0.0 (December 2026)
 First release of the maintained fork of `rvest.vs-code-prettier-eslint` (last release 6.0.0, February 2024).
 - ESLint 9 and 10 flat config (`eslint.config.js/mjs/cjs/ts`): ESLint now runs from the config's folder, so its fixes are
